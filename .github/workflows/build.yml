@@ -42,5 +42,16 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reber Alarm v1.0.${{ github.run_number }}
           make_latest: false
+
+      - name: Sabit link (her zaman en güncel sürüm)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: reber-alarm-latest
+          target_commitish: ${{ github.sha }}
+          name: Reber Alarm (en güncel sürüm)
+          body: Bu link her zaman Reber Alarm'ın en güncel sürümünü indirir.
+          files: ReberAlarm.apk
+          overwrite_files: true
+          make_latest: false
           body: Telefona indirip kurmak için aşağıdaki ReberAlarm.apk dosyasına dokunun.
           files: ReberAlarm.apk

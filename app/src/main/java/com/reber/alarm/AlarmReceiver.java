@@ -18,6 +18,9 @@ public class AlarmReceiver extends BroadcastReceiver {
             if (AlarmScheduler.ACTION_FIRE.equals(a)) {
                 // Bir sonraki nöbet için alarmı hemen kur.
                 AlarmScheduler.schedule(context);
+                // Nöbet günlerinde güncelleme kontrolü de yap.
+                final PendingResult pr = goAsync();
+                UpdateChecker.checkAsync(context, null, pr::finish);
             }
         }
     }

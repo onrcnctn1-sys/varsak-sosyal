@@ -13,7 +13,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -129,6 +132,28 @@ public class MainActivity extends Activity {
 
         btnFix.setOnClickListener(v -> fixNextProblem());
 
+        // Notlar: otomatik kayıt
+        EditText etNotes = findViewById(R.id.etNotes);
+        etNotes.setText(p.getNotes());
+        etNotes.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) { p.setNotes(s.toString()); }
+        });
+
+        // Sürüm ve güncelleme
+        ((TextView) findViewById(R.id.tvVersion)).setText(
+                "Reber Alarm " + UpdateChecker.versionName(this)
+                        + " (" + UpdateChecker.currentVersion(this) + ")");
+        findViewById(R.id.btnUpdate).setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse(UpdateChecker.urlFor(p.getLatest()))));
+            } catch (Exception ignored) {
+            }
+        });
+        UpdateChecker.checkAsync(this, (latest, url) -> showUpdateBox(), null);
+
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
@@ -199,6 +224,12 @@ public class MainActivity extends Activity {
         tvList.setText(sb.toString());
 
         updateWarnings();
+        showUpdateBox();
+    }
+
+    private void showUpdateBox() {
+        boolean has = p.getLatest() > UpdateChecker.currentVersion(this);
+        findViewById(R.id.updateBox).setVisibility(has ? View.VISIBLE : View.GONE);
     }
 
     private String remaining(Duration d) {

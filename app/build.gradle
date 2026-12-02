@@ -10,8 +10,9 @@ android {
         applicationId 'com.reber.alarm'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        // GitHub'daki derleme numarası = sürüm numarası (güncelleme kontrolü bunu kullanır)
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '1.1'
     }
 
     // Sabit imza anahtarı: yeni sürümler eski sürümün üzerine sorunsuz kurulur.

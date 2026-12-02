@@ -43,6 +43,15 @@ public class Prefs {
     public int getSnooze() { return sp.getInt("snooze", 5); }
     public void setSnooze(int m) { sp.edit().putInt("snooze", m).apply(); }
 
+    public String getNotes() { return sp.getString("notes", ""); }
+    public void setNotes(String s) { sp.edit().putString("notes", s).apply(); }
+
+    public int getLatest() { return sp.getInt("latest", 0); }
+    public void setLatest(int v) { sp.edit().putInt("latest", v).apply(); }
+
+    public int getNotified() { return sp.getInt("notified", 0); }
+    public void setNotified(int v) { sp.edit().putInt("notified", v).apply(); }
+
     /** Atlanacak nöbet günü (izin, rapor vb.). */
     public LocalDate getSkip() {
         String s = sp.getString("skip", null);

@@ -38,6 +38,37 @@
                 android:textSize="16sp" />
         </LinearLayout>
 
+        <!-- Güncelleme -->
+        <LinearLayout
+            android:id="@+id/updateBox"
+            style="@style/Card"
+            android:background="@drawable/bg_update"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Yeni sürüm hazır"
+                android:textColor="#1B5E20"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="İndirip aç; ayarların ve notların silinmez."
+                android:textColor="#2E7D32"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnUpdate"
+                style="@style/OutlineButton"
+                android:layout_marginTop="8dp"
+                android:text="Güncellemeyi indir" />
+        </LinearLayout>
+
         <!-- Sıradaki alarm -->
         <LinearLayout
             style="@style/Card"
@@ -185,7 +216,50 @@
             style="@style/OutlineButton"
             android:layout_marginLeft="16dp"
             android:layout_marginRight="16dp"
-            android:layout_marginBottom="28dp"
+            android:layout_marginTop="14dp"
             android:text="Alarmı şimdi test et" />
+
+        <!-- Notlar -->
+        <LinearLayout
+            style="@style/Card"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Label"
+                android:text="Notlar" />
+
+            <EditText
+                android:id="@+id/etNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:gravity="top|start"
+                android:hint="Nöbet notları, nöbetçi arkadaşlar, telefon numaraları, hatırlatmalar..."
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="5"
+                android:padding="12dp"
+                android:textColor="@color/text"
+                android:textColorHint="#A99D9D"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Yazdıkların otomatik kaydedilir."
+                android:textColor="@color/muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="28dp"
+            android:gravity="center"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>
