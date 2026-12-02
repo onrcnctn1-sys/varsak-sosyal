@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.reber.alarm'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.reber.alarm'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Sabit imza anahtarı: yeni sürümler eski sürümün üzerine sorunsuz kurulur.
+    signingConfigs {
+        reber {
+            storeFile file('reber.keystore')
+            storePassword 'reberalarm'
+            keyAlias 'reber'
+            keyPassword 'reberalarm'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.reber
+        }
+        debug {
+            signingConfig signingConfigs.reber
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

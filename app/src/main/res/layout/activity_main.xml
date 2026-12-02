@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Başlık -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/primary"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="28dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvToday"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#FFE0E0"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Sıradaki alarm -->
+        <LinearLayout
+            style="@style/Card"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sıradaki alarm"
+                    android:textColor="@color/muted"
+                    android:textSize="14sp" />
+
+                <Switch
+                    android:id="@+id/swEnabled"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Açık  "
+                    android:textColor="@color/muted" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvNext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNextIn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/primary"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnSkip"
+                style="@style/OutlineButton"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <!-- Uyarılar -->
+        <LinearLayout
+            android:id="@+id/warnBox"
+            style="@style/Card"
+            android:background="@drawable/bg_warn"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvWarn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#7A4F01"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnFix"
+                style="@style/OutlineButton"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Ayarlar -->
+        <LinearLayout
+            style="@style/Card"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Label"
+                android:text="Nöbet düzeni" />
+
+            <Spinner
+                android:id="@+id/spCycle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="14dp"
+                android:text="Nöbete girdiğin bir gün" />
+
+            <Button
+                android:id="@+id/btnStart"
+                style="@style/OutlineButton" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Geçmiş veya gelecek herhangi bir nöbet günün olabilir."
+                android:textColor="@color/muted"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="14dp"
+                android:text="Alarm saati (nöbet günü)" />
+
+            <Button
+                android:id="@+id/btnTime"
+                style="@style/OutlineButton"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="14dp"
+                android:text="Erteleme süresi" />
+
+            <Spinner
+                android:id="@+id/spSnooze"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+        </LinearLayout>
+
+        <!-- Takvim -->
+        <LinearLayout
+            style="@style/Card"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Label"
+                android:text="Yaklaşan nöbetler" />
+
+            <TextView
+                android:id="@+id/tvList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="6dp"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnTest"
+            style="@style/OutlineButton"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="28dp"
+            android:text="Alarmı şimdi test et" />
+    </LinearLayout>
+</ScrollView>
